@@ -1,365 +1,1210 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Plan Your Perfect Trip</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-</head>
-<body class="bg-neutral-50 text-neutral-900 antialiased font-[Inter]">
-  <!-- Nav -->
-  <header class="border-b border-neutral-200 bg-white/80 backdrop-blur">
-    <div class="mx-auto max-w-7xl px-6 py-4 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-600 text-white">
-          <i data-lucide="compass" class="h-5 w-5"></i>
-        </span>
-        <span class="text-lg font-semibold tracking-tight">Trip Planner</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero -->
-  <section class="mx-auto max-w-7xl px-6 pt-10 pb-8">
-    <div class="relative overflow-hidden rounded-2xl border border-neutral-200 bg-gradient-to-tr from-indigo-600 via-violet-600 to-fuchsia-600">
-      <div class="absolute inset-0 opacity-20">
-        <img alt="Mountain landscape" class="h-full w-full object-cover"
-             src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2000&auto=format&fit=crop" />
-      </div>
-      <div class="relative grid gap-6 p-8 md:grid-cols-3 md:p-12">
-        <div class="md:col-span-2">
-          <h1 class="text-white text-4xl md:text-5xl font-semibold tracking-tight leading-tight">
-            Plan Your Perfect Trip
-          </h1>
-          <p class="mt-3 text-indigo-100/90 text-base md:text-lg">
-            Discover destinations, craft smart budgets, and get a personalized day-by-day itinerary in seconds.
-          </p>
-          <div class="mt-6 flex flex-wrap items-center gap-3">
-            <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-white text-sm">
-              <i data-lucide="clock-8" class="h-4 w-4"></i>
-              Plan faster
+<html lang="en"><head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Personalized News Agent</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  </head>
+  <body class="bg-[#0A0B0E] font-sans antialiased min-h-screen text-white/90">
+    <div class="min-h-screen flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-black/40 border-b bg-black/30 border-white/10" style="">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="flex items-center justify-between h-16">
+            <div class="flex items-center gap-3">
+              <div class="h-9 w-9 rounded-md border flex items-center justify-center border-white/15 bg-white/5">
+                <span class="tracking-tight font-semibold text-white">NA</span>
+              </div>
+              <div class="flex flex-col">
+                <span class="text-lg font-semibold tracking-tight text-white">News Agent</span>
+                <span class="text-xs text-white/50">Daily, adaptive, yours</span>
+              </div>
             </div>
-            <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-white text-sm">
-              <i data-lucide="map" class="h-4 w-4"></i>
-              Smarter routes
-            </div>
-            <div class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-2 text-white text-sm">
-              <i data-lucide="sparkles" class="h-4 w-4"></i>
-              Local gems
-            </div>
-          </div>
-        </div>
-        <div class="hidden md:block">
-          <div class="relative h-full w-full rounded-xl bg-white/10 p-4 ring-1 ring-white/20 backdrop-blur">
-            <img alt="City minimal render" class="h-full w-full rounded-lg object-cover"
-                 src="https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1600&auto=format&fit=crop" />
-            <div class="absolute bottom-4 left-4 flex items-center gap-2 rounded-full bg-black/30 px-3 py-1.5 text-white text-xs">
-              <i data-lucide="camera" class="h-3.5 w-3.5"></i> Inspiration
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Feature cards -->
-    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
-        <div class="flex items-center gap-3">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-100 text-neutral-700">
-            <i data-lucide="search" class="h-5 w-5"></i>
-          </span>
-          <div>
-            <div class="font-semibold tracking-tight">Research</div>
-            <p class="text-sm text-neutral-600">Weather, highlights, neighborhoods.</p>
-          </div>
-        </div>
-      </div>
-      <div class="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
-        <div class="flex items-center gap-3">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-100 text-neutral-700">
-            <i data-lucide="calendar-clock" class="h-5 w-5"></i>
-          </span>
-          <div>
-            <div class="font-semibold tracking-tight">Itineraries</div>
-            <p class="text-sm text-neutral-600">Day-by-day schedules, in minutes.</p>
-          </div>
-        </div>
-      </div>
-      <div class="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
-        <div class="flex items-center gap-3">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-100 text-neutral-700">
-            <i data-lucide="wallet" class="h-5 w-5"></i>
-          </span>
-          <div>
-            <div class="font-semibold tracking-tight">Budget</div>
-            <p class="text-sm text-neutral-600">Smart spend suggestions.</p>
-          </div>
-        </div>
-      </div>
-      <div class="rounded-xl border border-neutral-200 bg-white p-5 shadow-sm">
-        <div class="flex items-center gap-3">
-          <span class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-neutral-100 text-neutral-700">
-            <i data-lucide="map-pin" class="h-5 w-5"></i>
-          </span>
-          <div>
-            <div class="font-semibold tracking-tight">Local</div>
-            <p class="text-sm text-neutral-600">Authentic finds & hidden gems.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Planner -->
-  <main class="mx-auto max-w-7xl px-6 pb-20">
-    <div class="grid gap-6 lg:grid-cols-3">
-      <!-- Form -->
-      <section class="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
-        <h2 class="text-2xl font-semibold tracking-tight">Plan Your Trip</h2>
-        <p class="mt-1 text-sm text-neutral-600">Enter a destination, number of days, budget, and interests.</p>
-
-        <form id="plannerForm" class="mt-6 space-y-4" autocomplete="off">
-          <!-- Destination -->
-          <div>
-            <label for="destination" class="block text-sm font-medium text-neutral-800">Destination</label>
-            <div class="mt-2 relative">
-              <input id="destination" type="text" required placeholder="e.g., Kyoto, Japan"
-                     class="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-neutral-900 placeholder-neutral-400 shadow-sm outline-none ring-0 focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200" />
-              <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400">
-                <i data-lucide="map-pin" class="h-4.5 w-4.5"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- Duration -->
-          <div>
-            <label for="duration" class="block text-sm font-medium text-neutral-800">Duration (days)</label>
-            <div class="mt-2 relative">
-              <input id="duration" type="number" inputmode="numeric" min="1" max="30" step="1" required placeholder="e.g., 5"
-                     class="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-neutral-900 placeholder-neutral-400 shadow-sm outline-none ring-0 focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200" />
-              <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400">
-                <i data-lucide="calendar" class="h-4.5 w-4.5"></i>
-              </span>
-            </div>
-          </div>
-
-          <!-- Budget (custom select) -->
-          <div class="relative">
-            <label class="block text-sm font-medium text-neutral-800">Budget</label>
-            <input id="budgetValue" type="hidden" value="moderate" />
-            <button id="budgetBtn" type="button"
-                    class="mt-2 w-full inline-flex items-center justify-between rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-left text-neutral-900 shadow-sm hover:bg-neutral-50 focus:outline-none focus:ring-2 focus:ring-neutral-200">
-              <span id="budgetLabel">Moderate</span>
-              <i data-lucide="chevron-down" class="h-4.5 w-4.5 text-neutral-500"></i>
-            </button>
-            <div id="budgetMenu" class="absolute z-20 mt-2 hidden w-full overflow-hidden rounded-lg border border-neutral-200 bg-white shadow-lg">
-              <button data-value="budget" class="flex w-full items-center justify-between px-3.5 py-2.5 text-sm hover:bg-neutral-50">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="piggy-bank" class="h-4 w-4 text-neutral-500"></i>
-                  Budget
-                </span>
-                <span class="text-neutral-500 text-xs">Save more</span>
+            <div class="flex items-center gap-2">
+              <button id="resetProfileBtn" class="hidden sm:inline-flex items-center gap-2 rounded-md border bg-white/[0.06] hover:bg-white/[0.1] px-3.5 py-2 text-sm transition-colors border-white/10 hover:border-white/20 text-white" style="">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="refresh-ccw" class="lucide lucide-refresh-ccw h-4 w-4"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>
+                Reset learning
               </button>
-              <button data-value="moderate" class="flex w-full items-center justify-between px-3.5 py-2.5 text-sm hover:bg-neutral-50">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="wallet" class="h-4 w-4 text-neutral-500"></i>
-                  Moderate
-                </span>
-                <span class="text-neutral-500 text-xs">Balanced</span>
-              </button>
-              <button data-value="luxury" class="flex w-full items-center justify-between px-3.5 py-2.5 text-sm hover:bg-neutral-50">
-                <span class="flex items-center gap-2">
-                  <i data-lucide="gem" class="h-4 w-4 text-neutral-500"></i>
-                  Luxury
-                </span>
-                <span class="text-neutral-500 text-xs">Premium</span>
+              <button id="generateBtn" class="inline-flex items-center gap-2 rounded-md active:scale-[0.99] px-3.5 py-2 text-sm font-medium transition bg-white text-black hover:bg-white/90">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles h-4 w-4"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                Get brief
               </button>
             </div>
           </div>
+        </div>
+      </header>
 
-          <!-- Interests -->
-          <div>
-            <label for="interests" class="block text-sm font-medium text-neutral-800">Interests</label>
-            <div class="mt-2 relative">
-              <input id="interests" type="text" placeholder="e.g., food, culture, museums, nightlife"
-                     class="w-full rounded-lg border border-neutral-300 bg-white px-3.5 py-2.5 text-neutral-900 placeholder-neutral-400 shadow-sm outline-none ring-0 focus:border-neutral-400 focus:ring-2 focus:ring-neutral-200" />
-              <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400">
-                <i data-lucide="sparkles" class="h-4.5 w-4.5"></i>
-              </span>
-            </div>
-          </div>
+      <!-- Content -->
+      <main class="flex-1">
+        <div class="max-w-7xl sm:px-6 lg:px-8 lg:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 mr-auto ml-auto pt-8 pr-4 pb-8 pl-4">
+          <!-- Sidebar -->
+          <aside class="lg:col-span-4 xl:col-span-3">
+            <section class="rounded-xl border bg-white/[0.03] border-white/10" style="">
+              <div class="p-4 border-b border-white/10" style="">
+                <h2 class="text-xl tracking-tight font-semibold text-white">Your topics</h2>
+                <p class="text-xs mt-1.5 text-white/50">Choose what you care about. Your brief will adapt over time.</p>
+              </div>
+              <div id="topicsContainer" class="p-4 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="AI" style="">
+            <span class="truncate">AI</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Business" style="">
+            <span class="truncate">Business</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Climate" style="">
+            <span class="truncate">Climate</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Crypto" style="">
+            <span class="truncate">Crypto</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Design" style="">
+            <span class="truncate">Design</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Economy" style="">
+            <span class="truncate">Economy</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Energy" style="">
+            <span class="truncate">Energy</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Entertainment" style="">
+            <span class="truncate">Entertainment</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Health" style="">
+            <span class="truncate">Health</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Politics" style="">
+            <span class="truncate">Politics</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Science" style="">
+            <span class="truncate">Science</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Security" style="">
+            <span class="truncate">Security</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Sports" style="">
+            <span class="truncate">Sports</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Startups" style="">
+            <span class="truncate">Startups</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Technology" style="">
+            <span class="truncate">Technology</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="Work" style="">
+            <span class="truncate">Work</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button><button class="group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]" data-topic="World" style="">
+            <span class="truncate">World</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="plus" class="lucide lucide-plus h-3.5 w-3.5"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </span>
+          </button></div>
+              <div class="px-4 pb-4 pt-0">
+                <div class="flex items-center justify-between">
+                  <button id="selectAllTopics" class="text-xs transition underline-offset-4 hover:underline text-white/60 hover:text-white">Select all</button>
+                  <button id="clearTopics" class="text-xs transition underline-offset-4 hover:underline text-white/60 hover:text-white">Clear</button>
+                </div>
+              </div>
+            </section>
 
-          <!-- Submit -->
-          <div class="pt-2">
-            <button type="submit"
-                    class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-neutral-900 px-4 py-3 text-white shadow-sm transition hover:bg-neutral-800 focus:outline-none focus:ring-2 focus:ring-neutral-300">
-              <i data-lucide="route" class="h-5 w-5"></i>
-              <span class="font-medium">Plan My Trip</span>
-            </button>
-          </div>
-        </form>
-      </section>
+            <section class="mt-6 rounded-xl border bg-white/[0.03] border-white/10" style="">
+              <div class="p-4">
+                <h3 class="text-sm font-medium flex items-center gap-2 tracking-tight text-white/80">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="brain-circuit" class="lucide lucide-brain-circuit h-4 w-4"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"></path><path d="M9 13a4.5 4.5 0 0 0 3-4"></path><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"></path><path d="M3.477 10.896a4 4 0 0 1 .585-.396"></path><path d="M6 18a4 4 0 0 1-1.967-.516"></path><path d="M12 13h4"></path><path d="M12 18h6a2 2 0 0 1 2 2v1"></path><path d="M12 8h8"></path><path d="M16 8V5a2 2 0 0 1 2-2"></path><circle cx="16" cy="13" r=".5"></circle><circle cx="18" cy="3" r=".5"></circle><circle cx="20" cy="21" r=".5"></circle><circle cx="20" cy="8" r=".5"></circle></svg>
+                  Learning status
+                </h3>
+                <div class="mt-3 text-xs space-y-2 text-white/60">
+                  <div class="flex items-center justify-between">
+                    <span>Profile strength</span>
+                    <span id="profileStrength" class="text-white/80">New</span>
+                  </div>
+                  <div class="w-full h-2 rounded overflow-hidden border bg-white/5 border-white/10" style="">
+                    <div id="profileStrengthBar" class="h-full bg-white/70" style="width: 10%;"></div>
+                  </div>
+                  <p class="mt-2">Use "More" or "Less" on articles to tune future briefs. Preferences adapt within 3 days.</p>
+                </div>
+              </div>
+            </section>
 
-      <!-- Output -->
-      <section class="lg:col-span-2 space-y-6">
-        <div id="placeholderCard" class="rounded-xl border border-neutral-200 bg-white p-8 text-center shadow-sm">
-          <h3 class="text-xl md:text-2xl font-semibold tracking-tight">Fill out the form to get your personalized trip plan</h3>
-          <p class="mt-2 text-neutral-600">Enter your details on the left—your itinerary will appear here.</p>
-          <div class="mt-6 grid gap-3 sm:grid-cols-3">
-            <div class="rounded-lg border border-neutral-200 p-4">
-              <div class="flex items-center gap-2 text-neutral-700">
-                <i data-lucide="sunrise" class="h-4 w-4"></i>
-                Morning ideas
+            <section class="mt-6 rounded-xl border bg-white/[0.03] border-white/10" style="">
+              <div class="p-4">
+                <h3 class="text-sm font-medium flex items-center gap-2 tracking-tight text-white/80">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="info" class="lucide lucide-info h-4 w-4"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                  How it works
+                </h3>
+                <ul class="mt-3 space-y-2 text-xs text-white/60">
+                  <li class="flex gap-2">
+                    <span class="shrink-0 mt-1 h-1.5 w-1.5 rounded-full bg-white/40"></span>
+                    Pick topics you want today.
+                  </li>
+                  <li class="flex gap-2">
+                    <span class="shrink-0 mt-1 h-1.5 w-1.5 rounded-full bg-white/40"></span>
+                    Tap Get brief for 5–10 items.
+                  </li>
+                  <li class="flex gap-2">
+                    <span class="shrink-0 mt-1 h-1.5 w-1.5 rounded-full bg-white/40"></span>
+                    Use More/Less or mute to personalize.
+                  </li>
+                </ul>
               </div>
-              <p class="mt-1 text-sm text-neutral-600">Neighborhood walk, cafe, must-see spot.</p>
-            </div>
-            <div class="rounded-lg border border-neutral-200 p-4">
-              <div class="flex items-center gap-2 text-neutral-700">
-                <i data-lucide="utensils" class="h-4 w-4"></i>
-                Food moments
+            </section>
+
+            <!-- Muted items -->
+            <section class="mt-6 rounded-xl border bg-white/[0.03] border-white/10" style="">
+              <div class="p-4 border-b border-white/10" style="">
+                <h3 class="text-sm font-medium flex items-center gap-2 tracking-tight text-white/80">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="ban" class="lucide lucide-ban h-4 w-4"><path d="M4.929 4.929 19.07 19.071"></path><circle cx="12" cy="12" r="10"></circle></svg>
+                  Muted
+                </h3>
               </div>
-              <p class="mt-1 text-sm text-neutral-600">Street food to chef-led tastings.</p>
-            </div>
-            <div class="rounded-lg border border-neutral-200 p-4">
-              <div class="flex items-center gap-2 text-neutral-700">
-                <i data-lucide="moon" class="h-4 w-4"></i>
-                Evenings
+              <div class="p-4 space-y-3">
+                <div>
+                  <div class="text-[11px] uppercase tracking-wide mb-2 text-white/40">Sources</div>
+                  <div id="mutedSources" class="flex flex-wrap gap-1.5"><span class="text-xs text-white/40">No sources muted</span></div>
+                </div>
+                <div class="pt-2 border-t border-white/10" style="">
+                  <div class="text-[11px] uppercase tracking-wide mb-2 text-white/40">Keywords</div>
+                  <div id="mutedKeywords" class="flex flex-wrap gap-1.5"><span class="text-xs text-white/40">No keywords muted</span></div>
+                </div>
               </div>
-              <p class="mt-1 text-sm text-neutral-600">Sunsets, shows, speakeasies.</p>
+            </section>
+          </aside>
+
+          <!-- Main Feed -->
+          <section class="lg:col-span-8 xl:col-span-9">
+            <div class="flex items-end justify-between mb-4">
+              <div>
+                <h1 class="text-2xl md:text-3xl tracking-tight font-semibold text-white">Daily brief</h1>
+                <p id="briefDate" class="text-xs mt-1 text-white/50">Wednesday, Sep 3, 2025</p>
+              </div>
+              <div class="hidden sm:flex items-center gap-2">
+                <button id="shuffleBtn" class="inline-flex items-center gap-2 rounded-md border bg-white/[0.06] hover:bg-white/[0.1] px-3 py-2 text-xs transition border-white/10 hover:border-white/20 text-white" style="">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles h-4 w-4"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                  Surprise me
+                </button>
+              </div>
             </div>
+
+            <div id="feed" class="grid grid-cols-1 md:grid-cols-2 2xl:grid-cols-3 gap-4"></div>
+
+            <div id="emptyState" class="rounded-xl border bg-white/[0.03] p-8 flex flex-col items-center text-center border-white/10" style="">
+              <div class="h-12 w-12 rounded-lg border flex items-center justify-center border-white/10 bg-white/5" style="">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="newspaper" class="lucide lucide-newspaper h-6 w-6 text-white/70"><path d="M15 18h-5"></path><path d="M18 14h-8"></path><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2"></path><rect width="8" height="4" x="10" y="6" rx="1"></rect></svg>
+              </div>
+              <h3 class="mt-4 text-lg tracking-tight font-semibold text-white">No brief yet</h3>
+              <p class="mt-1 text-sm max-w-md text-white/60">Pick a few topics on the left and press Get brief. Your agent learns from your feedback and adapts daily.</p>
+              <button id="emptyGenerate" class="mt-5 inline-flex items-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition bg-white text-black hover:bg-white/90">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="sparkles" class="lucide lucide-sparkles h-4 w-4"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+                Get brief
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <!-- Toasts -->
+      <div id="toastHost" class="pointer-events-none fixed top-3 right-3 z-50 space-y-2"></div>
+
+      <!-- Footer -->
+      <footer class="border-t border-white/10" style="">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-6 text-xs flex items-center justify-between text-white/50">
+          <span>Built for you — private, on-device</span>
+          <div class="hidden sm:flex items-center gap-4">
+            <button id="exportProfile" class="underline underline-offset-4 text-white/60 hover:text-white">Export profile</button>
+            <button id="importProfile" class="underline underline-offset-4 text-white/60 hover:text-white">Import profile</button>
           </div>
         </div>
-
-        <div id="results" class="hidden space-y-6"></div>
-      </section>
+      </footer>
     </div>
-  </main>
 
-  <footer class="border-t border-neutral-200 bg-white">
-    <div class="mx-auto max-w-7xl px-6 py-10 text-sm text-neutral-600">
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex h-7 w-7 items-center justify-center rounded-md bg-neutral-900 text-white">
-            <i data-lucide="compass" class="h-4.5 w-4.5"></i>
-          </span>
-          <span>&copy; <span id="year"></span> Trip Planner</span>
-        </div>
-        <div class="flex items-center gap-4">
-          <a class="hover:text-neutral-900" href="#">Privacy</a>
-          <a class="hover:text-neutral-900" href="#">Terms</a>
-          <a class="hover:text-neutral-900" href="#">Support</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+    <script>
+      // -----------------------------
+      // Data
+      // -----------------------------
+      const ARTICLES = [
+        {
+          id: "a1",
+          title: "AI model shrinks to run entirely on-device without cloud",
+          excerpt: "A compact language model shows competitive results while running locally, reducing latency and privacy concerns.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1551281044-8ea9f52f36a8?q=80&w=1200&auto=format&fit=crop",
+          source: "TechWire",
+          date: "2025-09-02",
+          topics: ["Technology", "AI"],
+          keywords: ["on-device", "latency", "privacy", "LLM"]
+        },
+        {
+          id: "a2",
+          title: "Markets rise as inflation cools for third straight month",
+          excerpt: "Investors eye a potential rate cut after new data shows inflation easing faster than expected.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1200&auto=format&fit=crop",
+          source: "MarketDaily",
+          date: "2025-09-02",
+          topics: ["Business", "Economy"],
+          keywords: ["inflation", "rate cuts", "stocks"]
+        },
+        {
+          id: "a3",
+          title: "Genome editing breakthrough treats rare blood disorder",
+          excerpt: "A new CRISPR variant improves precision and reduces off-target effects in clinical trial patients.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?q=80&w=1200&auto=format&fit=crop",
+          source: "SciencePost",
+          date: "2025-09-01",
+          topics: ["Science", "Health"],
+          keywords: ["CRISPR", "gene therapy", "clinical trial"]
+        },
+        {
+          id: "a4",
+          title: "Design systems evolve with adaptive theming at scale",
+          excerpt: "New frameworks focus on accessibility and performance without added complexity.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?q=80&w=1200&auto=format&fit=crop",
+          source: "CreateMag",
+          date: "2025-09-01",
+          topics: ["Design", "Technology"],
+          keywords: ["systems", "a11y", "components"]
+        },
+        {
+          id: "a5",
+          title: "Startup raises $120M to build fusion pilot plant",
+          excerpt: "The company targets grid-ready fusion power later this decade, backed by major energy investors.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop",
+          source: "StartupBeat",
+          date: "2025-09-02",
+          topics: ["Startups", "Energy", "Science"],
+          keywords: ["fusion", "funding", "pilot"]
+        },
+        {
+          id: "a6",
+          title: "Streaming giants pivot to live sports to curb churn",
+          excerpt: "Exclusive rights deals and new bundles aim to keep subscribers engaged year-round.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1546519638-68e109498ffc?q=80&w=1200&auto=format&fit=crop",
+          source: "MediaWatch",
+          date: "2025-09-02",
+          topics: ["Entertainment", "Sports", "Business"],
+          keywords: ["streaming", "rights", "bundles"]
+        },
+        {
+          id: "a7",
+          title: "EV batteries gain 30% range with silicon anodes",
+          excerpt: "A manufacturing-ready process boosts energy density while controlling swelling and cycle life.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1593941707874-ef25b8b4a92f?q=80&w=1200&auto=format&fit=crop",
+          source: "TechWire",
+          date: "2025-09-03",
+          topics: ["Technology", "Energy", "Climate"],
+          keywords: ["EV", "battery", "silicon"]
+        },
+        {
+          id: "a8",
+          title: "Global summit pushes methane cuts to meet climate goals",
+          excerpt: "New commitments target major emitters with satellite-based verification and trade incentives.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1618477247222-acbdb0e159b3?q=80&w=1200&auto=format&fit=crop",
+          source: "WorldReport",
+          date: "2025-09-01",
+          topics: ["World", "Climate", "Politics"],
+          keywords: ["methane", "summit", "emissions"]
+        },
+        {
+          id: "a9",
+          title: "Breakthrough material enables room-temperature quantum chips",
+          excerpt: "Researchers demonstrate stable qubits at ambient conditions using 2D materials.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1200&auto=format&fit=crop",
+          source: "SciencePost",
+          date: "2025-08-31",
+          topics: ["Science", "Technology"],
+          keywords: ["quantum", "2D materials", "qubits"]
+        },
+        {
+          id: "a10",
+          title: "Open-source database launches vector-native search",
+          excerpt: "Built-in embedding indexes reduce infrastructure complexity for AI applications.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop",
+          source: "DevWeekly",
+          date: "2025-09-03",
+          topics: ["Technology", "AI"],
+          keywords: ["vector", "search", "database"]
+        },
+        {
+          id: "a11",
+          title: "Women’s World Cup sets global streaming records",
+          excerpt: "Viewership peaks across regions as digital platforms expand coverage.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1517927033932-b3d18e61fb3a?q=80&w=1200&auto=format&fit=crop",
+          source: "SportSphere",
+          date: "2025-09-02",
+          topics: ["Sports", "World"],
+          keywords: ["football", "streaming", "viewership"]
+        },
+        {
+          id: "a12",
+          title: "Rural telehealth expands with satellite connectivity",
+          excerpt: "Low-Earth orbit networks improve access to care in remote communities.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1516542076529-1ea3854896e1?q=80&w=1200&auto=format&fit=crop",
+          source: "Healthline Daily",
+          date: "2025-09-02",
+          topics: ["Health", "Technology", "World"],
+          keywords: ["telehealth", "satellite", "access"]
+        },
+        {
+          id: "a13",
+          title: "Crypto markets stabilize as regulation clarifies",
+          excerpt: "New rules around stablecoins and exchanges bring cautious optimism.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1621416894569-0f39ed31d329?q=80&w=1200&auto=format&fit=crop",
+          source: "LedgerTimes",
+          date: "2025-09-03",
+          topics: ["Crypto", "Business"],
+          keywords: ["regulation", "stablecoin", "exchange"]
+        },
+        {
+          id: "a14",
+          title: "Architects embrace low-carbon concrete alternatives",
+          excerpt: "Novel binders cut emissions while meeting structural requirements.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1527195575508-5b0c372f54b0?q=80&w=1200&auto=format&fit=crop",
+          source: "CreateMag",
+          date: "2025-09-02",
+          topics: ["Design", "Climate"],
+          keywords: ["concrete", "embodied carbon", "materials"]
+        },
+        {
+          id: "a15",
+          title: "Cybersecurity report shows rise in supply chain attacks",
+          excerpt: "Vendors tighten SBOM requirements and push zero-trust adoption.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop",
+          source: "CyberPulse",
+          date: "2025-09-01",
+          topics: ["Technology", "Security"],
+          keywords: ["supply chain", "zero-trust", "SBOM"]
+        },
+        {
+          id: "a16",
+          title: "Drug discovery accelerates with generative chemistry",
+          excerpt: "Models propose novel molecules with improved ADMET profiles.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1581092921461-eab62e97a780?q=80&w=1200&auto=format&fit=crop",
+          source: "SciencePost",
+          date: "2025-09-03",
+          topics: ["Science", "AI", "Health"],
+          keywords: ["drug discovery", "genchem", "ADMET"]
+        },
+        {
+          id: "a17",
+          title: "Remote work persists in hybrid form across industries",
+          excerpt: "Companies find productivity gains with flexible schedules and shared hubs.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1200&auto=format&fit=crop",
+          source: "MarketDaily",
+          date: "2025-09-01",
+          topics: ["Business", "Work"],
+          keywords: ["hybrid", "productivity", "flexibility"]
+        },
+        {
+          id: "a18",
+          title: "Quantum-safe encryption pilots roll out for banks",
+          excerpt: "Financial institutions test key management that resists future quantum attacks.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1200&auto=format&fit=crop",
+          source: "CyberPulse",
+          date: "2025-09-02",
+          topics: ["Security", "Business", "Technology"],
+          keywords: ["quantum-safe", "encryption", "banking"]
+        },
+        {
+          id: "a19",
+          title: "Ocean cleanup initiative removes record plastic tonnage",
+          excerpt: "Coastal communities report improved fisheries and tourism indicators.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1526657782461-9fe13402a841?q=80&w=1200&auto=format&fit=crop",
+          source: "WorldReport",
+          date: "2025-09-02",
+          topics: ["World", "Climate"],
+          keywords: ["ocean", "cleanup", "plastic"]
+        },
+        {
+          id: "a20",
+          title: "Indie game studio hits milestone with cozy sim title",
+          excerpt: "Community-driven development and mod support boost longevity.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop",
+          source: "MediaWatch",
+          date: "2025-08-31",
+          topics: ["Entertainment", "Technology"],
+          keywords: ["gaming", "indie", "community"]
+        },
+        {
+          id: "a21",
+          title: "Biodegradable packaging scales with new biopolymers",
+          excerpt: "Startups collaborate with retailers to cut single-use plastics.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?q=80&w=1200&auto=format&fit=crop",
+          source: "StartupBeat",
+          date: "2025-09-03",
+          topics: ["Startups", "Climate", "Business"],
+          keywords: ["biopolymers", "packaging", "retail"]
+        },
+        {
+          id: "a22",
+          title: "Global chip supply stabilizes with new fabs online",
+          excerpt: "Manufacturers diversify regions to reduce geopolitical risk.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1200&auto=format&fit=crop",
+          source: "TechWire",
+          date: "2025-09-01",
+          topics: ["Technology", "Business"],
+          keywords: ["semiconductors", "fabs", "supply chain"]
+        },
+        {
+          id: "a23",
+          title: "Public transit revival as cities reimagine streets",
+          excerpt: "Dedicated bus lanes and bike infrastructure drive ridership gains.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1506157786151-b8491531f063?q=80&w=1200&auto=format&fit=crop",
+          source: "WorldReport",
+          date: "2025-09-02",
+          topics: ["World", "Design", "Climate"],
+          keywords: ["transit", "bikelanes", "city"]
+        },
+        {
+          id: "a24",
+          title: "Major studio adopts open VFX pipeline for cross-tool workflows",
+          excerpt: "Interchange standards speed up collaboration and iteration.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1526312426976-593c2d0fbf61?q=80&w=1200&auto=format&fit=crop",
+          source: "CreateMag",
+          date: "2025-09-03",
+          topics: ["Design", "Technology", "Entertainment"],
+          keywords: ["VFX", "open standards", "pipeline"]
+        },
+        {
+          id: "a25",
+          title: "Community-owned ISPs bring 10G fiber to small towns",
+          excerpt: "Municipal networks deliver competition and lower prices.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1533227268428-f9ed0900fb3b?q=80&w=1200&auto=format&fit=crop",
+          source: "WorldReport",
+          date: "2025-09-03",
+          topics: ["World", "Technology", "Business"],
+          keywords: ["fiber", "ISP", "municipal"]
+        },
+        {
+          id: "a26",
+          title: "Vaccination rates improve with micro-needle patches",
+          excerpt: "Pain-free delivery methods simplify cold chain logistics.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1582719508461-905c673771fd?q=80&w=1200&auto=format&fit=crop",
+          source: "Healthline Daily",
+          date: "2025-09-02",
+          topics: ["Health", "Science"],
+          keywords: ["vaccine", "microneedle", "cold chain"]
+        },
+        {
+          id: "a27",
+          title: "Robotics in agriculture reduces water usage 20%",
+          excerpt: "Sensors and autonomy optimize irrigation and harvest timing.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1591468930641-40274e52f36c?q=80&w=1200&auto=format&fit=crop",
+          source: "AgriTech Now",
+          date: "2025-09-03",
+          topics: ["Technology", "World", "Climate"],
+          keywords: ["agri", "robotics", "water"]
+        },
+        {
+          id: "a28",
+          title: "ePaper laptops debut with week-long battery life",
+          excerpt: "Monochrome displays target writers and coders seeking focus.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?q=80&w=1200&auto=format&fit=crop",
+          source: "DevWeekly",
+          date: "2025-09-02",
+          topics: ["Technology", "Design"],
+          keywords: ["ePaper", "battery", "productivity"]
+        },
+        {
+          id: "a29",
+          title: "Open data initiative boosts transparency in local budgets",
+          excerpt: "Civic groups build tools that make spending easier to navigate.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1200&auto=format&fit=crop",
+          source: "CivicToday",
+          date: "2025-09-01",
+          topics: ["Politics", "World", "Business"],
+          keywords: ["open data", "transparency", "civic tech"]
+        },
+        {
+          id: "a30",
+          title: "New satellite constellation brings sub-meter imagery",
+          excerpt: "Earth observation startups target agriculture and insurance.",
+          url: "#",
+          image: "https://images.unsplash.com/photo-1494249465471-5f06d1f0d861?q=80&w=1200&auto=format&fit=crop",
+          source: "StartupBeat",
+          date: "2025-09-02",
+          topics: ["Startups", "World", "Technology"],
+          keywords: ["satellite", "imagery", "earth observation"]
+        }
+      ];
 
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-  <script>
-    // Initialize icons and year
-    function renderIcons() { if (window.lucide) lucide.createIcons(); }
-    document.getElementById('year').textContent = new Date().getFullYear();
-    renderIcons();
+      const ALL_TOPICS = Array.from(
+        new Set(ARTICLES.flatMap(a => a.topics))
+      ).sort();
 
-    // Custom budget select
-    const budgetBtn = document.getElementById('budgetBtn');
-    const budgetMenu = document.getElementById('budgetMenu');
-    const budgetLabel = document.getElementById('budgetLabel');
-    const budgetValue = document.getElementById('budgetValue');
+      // -----------------------------
+      // Profile/State
+      // -----------------------------
+      const STORAGE_KEY = "newsAgentProfileV1";
+      const DEFAULTS = {
+        topicWeights: Object.fromEntries(ALL_TOPICS.map(t => [t, 0.6])),
+        sourceWeights: {},
+        keywordWeights: {},
+        selectedTopics: [],
+        interactions: 0,
+        // New: muted and brief length
+        mutedSources: [],
+        mutedKeywords: [],
+        itemsPerBrief: 7 // within 5–10 by default
+      };
 
-    budgetBtn.addEventListener('click', () => {
-      budgetMenu.classList.toggle('hidden');
-    });
+      let profile = loadProfile();
 
-    budgetMenu.querySelectorAll('button[data-value]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const val = btn.getAttribute('data-value');
-        budgetValue.value = val;
-        budgetLabel.textContent = btn.innerText.trim().split('\n')[0];
-        budgetMenu.classList.add('hidden');
-      });
-    });
-
-    document.addEventListener('click', (e) => {
-      if (!budgetBtn.contains(e.target) && !budgetMenu.contains(e.target)) {
-        budgetMenu.classList.add('hidden');
+      function loadProfile() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(DEFAULTS);
+          const parsed = JSON.parse(raw);
+          // Ensure new topics get default weights
+          for (const t of ALL_TOPICS) {
+            if (parsed.topicWeights?.[t] == null) {
+              parsed.topicWeights[t] = 0.6;
+            }
+          }
+          parsed.selectedTopics = parsed.selectedTopics || [];
+          parsed.sourceWeights = parsed.sourceWeights || {};
+          parsed.keywordWeights = parsed.keywordWeights || {};
+          parsed.interactions = parsed.interactions || 0;
+          parsed.mutedSources = parsed.mutedSources || [];
+          parsed.mutedKeywords = parsed.mutedKeywords || [];
+          parsed.itemsPerBrief = Math.min(10, Math.max(5, parsed.itemsPerBrief || DEFAULTS.itemsPerBrief));
+          return parsed;
+        } catch (e) {
+          return structuredClone(DEFAULTS);
+        }
       }
-    });
 
-    // Planner logic (calls backend)
-    const form = document.getElementById('plannerForm');
-    const results = document.getElementById('results');
-    const placeholderCard = document.getElementById('placeholderCard');
-
-    async function submitToBackend(e) {
-      e.preventDefault();
-
-      const destination = (document.getElementById('destination').value || '').trim();
-      const durationNum = Math.max(1, Math.min(30, parseInt(document.getElementById('duration').value || '0', 10)));
-      const duration = isFinite(durationNum) ? `${durationNum} days` : '3 days';
-      const budget = document.getElementById('budgetValue').value || 'moderate';
-      const interests = (document.getElementById('interests').value || '').trim();
-
-      if (!destination || !durationNum) {
-        alert('Please enter a destination and duration.');
-        return;
+      function saveProfile() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+        updateProfileStrength();
+        renderMuted();
       }
 
-      placeholderCard.classList.add('hidden');
-      results.classList.remove('hidden');
-      results.innerHTML = `
-        <div class="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
-          <div class="flex items-center gap-3 text-neutral-700">
-            <i data-lucide="loader-2" class="h-5 w-5 animate-spin"></i>
-            Planning your itinerary...
-          </div>
-        </div>
-      `;
-      renderIcons();
+      function resetProfile() {
+        profile = structuredClone(DEFAULTS);
+        saveProfile();
+        renderTopics();
+        renderEmptyState();
+        toast("Reset your learning profile.");
+      }
 
-      try {
-        const resp = await fetch('/plan-trip', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ destination, duration, budget, interests })
+      // -----------------------------
+      // UI Rendering
+      // -----------------------------
+      const topicsContainer = document.getElementById("topicsContainer");
+      const feedEl = document.getElementById("feed");
+      const briefDateEl = document.getElementById("briefDate");
+      const emptyStateEl = document.getElementById("emptyState");
+
+      function renderTopics() {
+        topicsContainer.innerHTML = "";
+        ALL_TOPICS.forEach((topic) => {
+          const selected = profile.selectedTopics.includes(topic);
+          const btn = document.createElement("button");
+          btn.className =
+            "group flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-sm transition " +
+            (selected
+              ? "border-white/20 bg-white/[0.12] text-white shadow-sm"
+              : "border-white/10 bg-white/[0.05] text-white/80 hover:bg-white/[0.08]");
+          btn.setAttribute("data-topic", topic);
+          btn.innerHTML = `
+            <span class="truncate">${topic}</span>
+            <span class="ml-2 flex items-center gap-1 text-[10px] text-white/60 group-hover:text-white/80 transition">
+              <i data-lucide="${selected ? "check" : "plus"}" class="h-3.5 w-3.5"></i>
+            </span>
+          `;
+          btn.addEventListener("click", () => {
+            toggleTopic(topic);
+            renderTopics();
+          });
+          topicsContainer.appendChild(btn);
+        });
+        lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+      }
+
+      function renderMuted() {
+        const sHost = document.getElementById("mutedSources");
+        const kHost = document.getElementById("mutedKeywords");
+        sHost.innerHTML = "";
+        kHost.innerHTML = "";
+
+        if (!profile.mutedSources.length) {
+          const span = document.createElement("span");
+          span.className = "text-xs text-white/40";
+          span.textContent = "No sources muted";
+          sHost.appendChild(span);
+        } else {
+          profile.mutedSources.forEach(src => {
+            const tag = document.createElement("span");
+            tag.className = "inline-flex items-center gap-1.5 text-[11px] text-white/80 border border-white/10 bg-white/[0.06] px-2 py-1 rounded";
+            tag.innerHTML = `<i data-lucide="rss" class="h-3.5 w-3.5"></i>${src}
+              <button class="unmuteSource hover:text-white/90 ml-1" data-source="${src}" title="Unmute">
+                <i data-lucide="x" class="h-3.5 w-3.5"></i>
+              </button>`;
+            sHost.appendChild(tag);
+          });
+        }
+
+        if (!profile.mutedKeywords.length) {
+          const span = document.createElement("span");
+          span.className = "text-xs text-white/40";
+          span.textContent = "No keywords muted";
+          kHost.appendChild(span);
+        } else {
+          profile.mutedKeywords.forEach(kw => {
+            const tag = document.createElement("span");
+            tag.className = "inline-flex items-center gap-1.5 text-[11px] text-white/80 border border-white/10 bg-white/[0.06] px-2 py-1 rounded";
+            tag.innerHTML = `<i data-lucide="hashtag" class="h-3.5 w-3.5"></i>${kw}
+              <button class="unmuteKeyword hover:text-white/90 ml-1" data-keyword="${kw}" title="Unmute">
+                <i data-lucide="x" class="h-3.5 w-3.5"></i>
+              </button>`;
+            kHost.appendChild(tag);
+          });
+        }
+
+        // bind unmute actions
+        sHost.querySelectorAll(".unmuteSource").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const src = btn.getAttribute("data-source");
+            profile.mutedSources = profile.mutedSources.filter(s => s !== src);
+            saveProfile();
+            renderMuted();
+            toast(`Unmuted ${src}.`);
+          });
         });
 
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        const data = await resp.json();
-        const md = (data && data.result) ? data.result : 'No result';
+        kHost.querySelectorAll(".unmuteKeyword").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const kw = btn.getAttribute("data-keyword");
+            profile.mutedKeywords = profile.mutedKeywords.filter(k => k !== kw);
+            saveProfile();
+            renderMuted();
+            toast(`Unmuted keyword "${kw}".`);
+          });
+        });
 
-        const content = (window.marked && window.marked.parse) ? window.marked.parse(md) : `<pre class="whitespace-pre-wrap">${md}</pre>`;
-        results.innerHTML = `
-          <div class="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm">
-            <div class="mb-3 flex items-center justify-between">
-              <h3 class="text-xl font-semibold tracking-tight">Your Itinerary</h3>
-              <button id="printBtn" class="inline-flex items-center gap-2 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-sm hover:bg-neutral-50">
-                <i data-lucide="printer" class="h-4 w-4"></i> Print / PDF
-              </button>
-            </div>
-            <div class="prose max-w-none">${content}</div>
-          </div>
-        `;
-        renderIcons();
-        const printBtn = document.getElementById('printBtn');
-        printBtn?.addEventListener('click', () => window.print());
-      } catch (err) {
-        results.innerHTML = `
-          <div class="rounded-xl border border-red-200 bg-red-50 p-6 text-red-700">
-            <div class="flex items-center gap-2">
-              <i data-lucide="alert-triangle" class="h-5 w-5"></i>
-              <span>Failed to plan trip. Please try again.</span>
-            </div>
-          </div>
-        `;
-        renderIcons();
-        console.error('Plan error:', err);
+        lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
       }
-    }
 
-    form.addEventListener('submit', submitToBackend);
-  </script>
-</body>
-</html>
+      function renderEmptyState() {
+        feedEl.innerHTML = "";
+        emptyStateEl.classList.remove("hidden");
+        const date = new Date();
+        briefDateEl.textContent = date.toLocaleDateString(undefined, {
+          weekday: "long",
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+        lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+      }
+
+      function renderFeed(articles) {
+        emptyStateEl.classList.add("hidden");
+        feedEl.innerHTML = "";
+        const now = new Date();
+        briefDateEl.textContent = now.toLocaleDateString(undefined, {
+          weekday: "long",
+          year: "numeric",
+          month: "short",
+          day: "numeric"
+        });
+
+        // Create cards with staged reveal
+        articles.forEach((a, i) => {
+          const card = document.createElement("article");
+          card.className =
+            "group relative rounded-xl border border-white/10 bg-white/[0.03] overflow-hidden flex flex-col opacity-0 translate-y-3 blur-[2px] transition duration-700";
+          card.style.transitionDelay = `${i * 80}ms`;
+
+          card.innerHTML = `
+            <div class="aspect-[16/9] overflow-hidden">
+              <img src="${a.image}" alt="" class="h-full w-full object-cover group-hover:scale-[1.02] transition duration-500" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1.5 text-[11px] text-white/70 px-2 py-1 rounded-md border border-white/10 bg-white/[0.04]">
+                    <i data-lucide="globe" class="h-3.5 w-3.5"></i>${a.source}
+                  </span>
+                  <button class="muteSourceBtn inline-flex items-center justify-center rounded-md border border-white/10 hover:border-white/20 bg-white/[0.04] hover:bg-white/[0.08] text-white/70 hover:text-white transition h-6 w-6" data-source="${a.source}" title="Mute source">
+                    <i data-lucide="ban" class="h-3.5 w-3.5"></i>
+                  </button>
+                </div>
+                <span class="text-[11px] text-white/50">${timeAgo(a.date)}</span>
+              </div>
+              <h3 class="mt-3 text-base md:text-lg tracking-tight font-semibold text-white">${a.title}</h3>
+              <p class="mt-2 text-sm text-white/70 line-clamp-3">${a.excerpt}</p>
+              <div class="mt-3 flex flex-wrap gap-1.5">
+                ${a.topics
+                  .map(
+                    t =>
+                      `<span class="text-[10px] text-white/70 border border-white/10 bg-white/[0.04] px-2 py-0.5 rounded">${t}</span>`
+                  )
+                  .join("")}
+              </div>
+              <div class="mt-2 flex flex-wrap gap-1.5">
+                ${a.keywords
+                  .map(
+                    k =>
+                      `<button class="keywordChip text-[10px] text-white/70 hover:text-white border border-white/10 hover:border-white/30 bg-white/[0.04] hover:bg-white/[0.08] px-2 py-0.5 rounded transition" data-keyword="${k}" title="Mute keyword">
+                        <span class="inline-flex items-center gap-1">
+                          <i data-lucide="hashtag" class="h-3.5 w-3.5"></i>${k}
+                        </span>
+                      </button>`
+                  )
+                  .join("")}
+              </div>
+              <div class="mt-4 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <button class="likeBtn inline-flex items-center gap-1.5 text-xs text-black bg-white hover:bg-white/90 rounded-md px-2.5 py-1.5 transition" data-article="${a.id}">
+                    <i data-lucide="thumbs-up" class="h-4 w-4"></i>
+                    More like this
+                  </button>
+                  <button class="dislikeBtn inline-flex items-center gap-1.5 text-xs text-white/80 hover:text-white rounded-md border border-white/10 hover:border-white/20 bg-white/[0.05] px-2.5 py-1.5 transition" data-article="${a.id}">
+                    <i data-lucide="thumbs-down" class="h-4 w-4"></i>
+                    Less like this
+                  </button>
+                </div>
+                <a href="${a.url}" class="inline-flex items-center gap-1.5 text-xs text-white/70 hover:text-white underline underline-offset-4">
+                  Read
+                  <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </a>
+              </div>
+            </div>
+          `;
+          feedEl.appendChild(card);
+
+          // Trigger reveal
+          requestAnimationFrame(() => {
+            card.classList.remove("opacity-0", "translate-y-3", "blur-[2px]");
+          });
+        });
+
+        // Bind feedback buttons
+        feedEl.querySelectorAll(".likeBtn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-article");
+            const article = ARTICLES.find(a => a.id === id);
+            applyFeedback(article, +1);
+          });
+        });
+        feedEl.querySelectorAll(".dislikeBtn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const id = btn.getAttribute("data-article");
+            const article = ARTICLES.find(a => a.id === id);
+            applyFeedback(article, -1);
+          });
+        });
+
+        // Bind mute source
+        feedEl.querySelectorAll(".muteSourceBtn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const src = btn.getAttribute("data-source");
+            if (!profile.mutedSources.includes(src)) {
+              profile.mutedSources.push(src);
+              saveProfile();
+              toast(`Muted ${src}. Will be excluded from the next brief.`);
+              generateBrief();
+            }
+          });
+        });
+
+        // Bind keyword mute
+        feedEl.querySelectorAll(".keywordChip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const kw = btn.getAttribute("data-keyword");
+            if (!profile.mutedKeywords.includes(kw)) {
+              profile.mutedKeywords.push(kw);
+              saveProfile();
+              toast(`Muted keyword "${kw}". Will be excluded from the next brief.`);
+              generateBrief();
+            }
+          });
+        });
+
+        lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+      }
+
+      // -----------------------------
+      // Topic selection
+      // -----------------------------
+      function toggleTopic(topic) {
+        const idx = profile.selectedTopics.indexOf(topic);
+        if (idx >= 0) profile.selectedTopics.splice(idx, 1);
+        else profile.selectedTopics.push(topic);
+        saveProfile();
+      }
+
+      // -----------------------------
+      // Scoring & Brief Generation
+      // -----------------------------
+      function scoreArticle(a) {
+        const tWeights = profile.topicWeights;
+        const sWeights = profile.sourceWeights;
+        const kWeights = profile.keywordWeights;
+
+        // Base: topic weights
+        let score = 0;
+        for (const t of a.topics) {
+          score += (tWeights[t] ?? 0.6);
+          if (profile.selectedTopics.includes(t)) score += 0.9; // selected boost
+        }
+
+        // Source weight
+        score += (sWeights[a.source] ?? 0.5);
+
+        // Keyword contributions
+        for (const k of a.keywords) {
+          score += (kWeights[k] ?? 0.2) * 0.4;
+        }
+
+        // Recency bonus: newer dates higher
+        const daysOld = Math.max(
+          0,
+          (Date.now() - new Date(a.date).getTime()) / (1000 * 60 * 60 * 24)
+        );
+        score += Math.max(0, 1.2 - daysOld * 0.25);
+
+        // Slight exploration noise
+        score += Math.random() * 0.3;
+
+        return score;
+      }
+
+      function generateBriefLocal({ surprise = false } = {}) {
+        // Filter out muted items
+        const filtered = ARTICLES.filter(a => {
+          const sourceMuted = profile.mutedSources.includes(a.source);
+          const keywordMuted = a.keywords.some(k => profile.mutedKeywords.includes(k));
+          return !(sourceMuted || keywordMuted);
+        });
+
+        if (surprise) {
+          toast("Surprise mode: exploring beyond your usual picks.");
+        }
+
+        // Sort by score
+        const scored = filtered
+          .map(a => ({ a, s: scoreArticle(a) + (surprise ? Math.random() * 1.2 : 0) }))
+          .sort((x, y) => y.s - x.s);
+
+        const desired = Math.min(Math.max(profile.itemsPerBrief || 7, 5), 10, scored.length || 5);
+        const selected = [];
+        const usedSources = new Map();
+        const topicCounts = new Map();
+
+        const selectedTopics = profile.selectedTopics || [];
+        const matchesSelected = (art) => selectedTopics.length > 0 && art.topics.some(t => selectedTopics.includes(t));
+
+        const requiredMatches = selectedTopics.length ? Math.min(desired, Math.ceil(0.8 * desired)) : 0;
+
+        const prefer = scored.filter(x => matchesSelected(x.a));
+        const other = scored.filter(x => !matchesSelected(x.a));
+
+        function tryAdd(item, enforceDiversity = true) {
+          const a = item.a;
+          if (selected.includes(a)) return false;
+          if (enforceDiversity) {
+            const srcCount = usedSources.get(a.source) ?? 0;
+            if (srcCount >= 2) return false;
+            const dominantTopic = a.topics[0];
+            const tCount = topicCounts.get(dominantTopic) ?? 0;
+            if (tCount >= 3) return false;
+          }
+          selected.push(a);
+          usedSources.set(a.source, (usedSources.get(a.source) ?? 0) + 1);
+          topicCounts.set(a.topics[0], (topicCounts.get(a.topics[0]) ?? 0) + 1);
+          return true;
+        }
+
+        // Pass 1: ensure required topic matches with diversity
+        for (const item of prefer) {
+          if (selected.length >= requiredMatches) break;
+          tryAdd(item, true);
+        }
+        // If still lacking, relax diversity
+        if (selected.length < requiredMatches) {
+          for (const item of prefer) {
+            if (selected.length >= requiredMatches) break;
+            tryAdd(item, false);
+          }
+        }
+
+        // Pass 2: fill remaining up to desired with diversity
+        const combined = [...prefer, ...other];
+        for (const item of combined) {
+          if (selected.length >= desired) break;
+          tryAdd(item, true);
+        }
+        // Final pass: relax diversity if still short
+        if (selected.length < desired) {
+          for (const item of combined) {
+            if (selected.length >= desired) break;
+            tryAdd(item, false);
+          }
+        }
+
+        renderFeed(selected);
+      }
+
+      async function generateBrief({ surprise = false } = {}) {
+        const topics = (profile.selectedTopics && profile.selectedTopics.length)
+          ? profile.selectedTopics
+          : ALL_TOPICS.slice(0, 3);
+        const payload = {
+          topics,
+          max_items: Math.min(Math.max(profile.itemsPerBrief || 7, 5), 10),
+          blocked_sources: profile.mutedSources || [],
+          tone: "brief"
+        };
+
+        emptyStateEl.classList.add("hidden");
+        feedEl.innerHTML = `
+          <div class="rounded-xl border border-white/10 bg-white/[0.03] p-6 text-white/70">
+            <div class="flex items-center gap-2">
+              <i data-lucide="loader-2" class="h-5 w-5 animate-spin"></i>
+              Generating your brief...
+            </div>
+          </div>
+        `;
+        lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+
+        try {
+          const resp = await fetch('/plan-brief', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          const md = (data && data.result) ? data.result : 'No result';
+          const content = (window.marked && window.marked.parse)
+            ? window.marked.parse(md)
+            : `<pre class="whitespace-pre-wrap">${md}</pre>`;
+          feedEl.innerHTML = `
+            <article class="rounded-xl border border-white/10 bg-white/[0.03] overflow-hidden">
+              <div class="p-4">
+                <h3 class="text-lg tracking-tight font-semibold text-white mb-2">Your Brief</h3>
+                <div class="prose prose-invert max-w-none">${content}</div>
+              </div>
+            </article>
+          `;
+          lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+        } catch (err) {
+          console.error('Brief error:', err);
+          toast('Failed to fetch from server. Showing local brief.');
+          generateBriefLocal({ surprise });
+        }
+      }
+
+      // -----------------------------
+      // Feedback Learning
+      // -----------------------------
+      function clamp(n, min, max) {
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function applyFeedback(article, polarity) {
+        const POS = 0.5;
+        const NEG = 0.45;
+
+        if (polarity > 0) {
+          for (const t of article.topics) {
+            profile.topicWeights[t] = clamp((profile.topicWeights[t] ?? 0.6) + POS, 0, 3);
+          }
+          profile.sourceWeights[article.source] = clamp((profile.sourceWeights[article.source] ?? 0.5) + POS * 0.8, 0, 3);
+          for (const k of article.keywords) {
+            profile.keywordWeights[k] = clamp((profile.keywordWeights[k] ?? 0.2) + POS * 0.6, 0, 3);
+          }
+          toast("Noted. We’ll show you more like this.");
+        } else {
+          for (const t of article.topics) {
+            profile.topicWeights[t] = clamp((profile.topicWeights[t] ?? 0.6) - NEG, 0, 3);
+          }
+          profile.sourceWeights[article.source] = clamp((profile.sourceWeights[article.source] ?? 0.5) - NEG * 0.8, 0, 3);
+          for (const k of article.keywords) {
+            profile.keywordWeights[k] = clamp((profile.keywordWeights[k] ?? 0.2) - NEG * 0.6, 0, 3);
+          }
+          toast("Got it. We’ll show you less like this.");
+        }
+
+        profile.interactions += 1;
+        saveProfile();
+        // Regenerate brief to reflect changes
+        generateBrief();
+      }
+
+      // -----------------------------
+      // Utilities
+      // -----------------------------
+      function timeAgo(dateStr) {
+        const d = new Date(dateStr);
+        const diff = (Date.now() - d.getTime()) / 1000;
+        const days = Math.floor(diff / 86400);
+        if (days > 0) return days === 1 ? "1 day ago" : days + " days ago";
+        const hours = Math.floor(diff / 3600);
+        if (hours > 0) return hours === 1 ? "1 hr ago" : hours + " hrs ago";
+        const mins = Math.floor(diff / 60);
+        if (mins > 0) return mins + " min ago";
+        return "Just now";
+      }
+
+      function toast(message) {
+        const host = document.getElementById("toastHost");
+        const el = document.createElement("div");
+        el.className =
+          "pointer-events-auto flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.08] text-white px-3 py-2 text-sm shadow-lg opacity-0 translate-y-[-6px] transition";
+        el.innerHTML = `
+          <i data-lucide="check-circle" class="h-4 w-4 text-white/80"></i>
+          <span>${message}</span>
+        `;
+        host.appendChild(el);
+        lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+        requestAnimationFrame(() => {
+          el.classList.remove("opacity-0", "translate-y-[-6px]");
+        });
+        setTimeout(() => {
+          el.classList.add("opacity-0");
+          setTimeout(() => el.remove(), 300);
+        }, 2200);
+      }
+
+      function updateProfileStrength() {
+        const bar = document.getElementById("profileStrengthBar");
+        const label = document.getElementById("profileStrength");
+        const n = Math.min(100, 10 + profile.interactions * 7);
+        bar.style.width = n + "%";
+        label.textContent =
+          n < 25 ? "New" : n < 60 ? "Learning" : n < 90 ? "Tuned" : "Dialed in";
+      }
+
+      function exportProfile() {
+        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(profile, null, 2));
+        const dl = document.createElement("a");
+        dl.setAttribute("href", dataStr);
+        dl.setAttribute("download", "news-agent-profile.json");
+        dl.click();
+      }
+
+      function importProfileFile(file) {
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            const obj = JSON.parse(e.target.result);
+            profile = Object.assign(structuredClone(DEFAULTS), obj);
+            saveProfile();
+            renderTopics();
+            generateBrief();
+            toast("Imported profile.");
+          } catch (err) {
+            toast("Import failed. Invalid file.");
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      // -----------------------------
+      // Event bindings
+      // -----------------------------
+      document.getElementById("generateBtn").addEventListener("click", () => generateBrief());
+      document.getElementById("emptyGenerate").addEventListener("click", () => generateBrief());
+      document.getElementById("shuffleBtn").addEventListener("click", () => generateBrief({ surprise: true }));
+      document.getElementById("resetProfileBtn").addEventListener("click", resetProfile);
+
+      document.getElementById("selectAllTopics").addEventListener("click", () => {
+        profile.selectedTopics = [...ALL_TOPICS];
+        saveProfile();
+        renderTopics();
+      });
+      document.getElementById("clearTopics").addEventListener("click", () => {
+        profile.selectedTopics = [];
+        saveProfile();
+        renderTopics();
+      });
+
+      document.getElementById("exportProfile").addEventListener("click", exportProfile);
+      document.getElementById("importProfile").addEventListener("click", () => {
+        const inp = document.createElement("input");
+        inp.type = "file";
+        inp.accept = "application/json";
+        inp.onchange = () => {
+          if (inp.files && inp.files[0]) importProfileFile(inp.files[0]);
+        };
+        inp.click();
+      });
+
+      // -----------------------------
+      // Init
+      // -----------------------------
+      (function init() {
+        document.body.style.fontFamily = '"Inter", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"';
+        renderTopics();
+        renderMuted();
+        updateProfileStrength();
+        renderEmptyState();
+        lucide.createIcons({ attrs: { "stroke-width": 1.5 } });
+      })();
+    </script>
+  
+</body></html>

@@ -49,6 +49,26 @@ class TripResponse(BaseModel):
     tool_calls: List[Dict[str, Any]] = []
 
 
+# ----------------------
+# News Agent: Models
+# ----------------------
+class NewsBriefRequest(BaseModel):
+    topics: List[str]
+    max_items: Optional[int] = 8
+    blocked_sources: Optional[List[str]] = None
+    tone: Optional[str] = "brief"
+
+
+class NewsBriefResponse(BaseModel):
+    result: str
+    tool_calls: List[Dict[str, Any]] = []
+
+
+class FeedbackRequest(BaseModel):
+    item_id: str
+    signal: str  # "like" | "dislike"
+
+
 def _init_llm():
     # Simple, test-friendly LLM init
     class _Fake:
@@ -153,12 +173,54 @@ def packing_list(destination: str, duration: str, activities: Optional[List[str]
     return f"Packing for {destination} ({duration}): comfortable shoes, layers, adapter; for {acts}."
 
 
+# ----------------------
+# News Agent: Tools (placeholders)
+# ----------------------
+@tool
+def fetch_rss(topics: List[str]) -> str:
+    """Fetch mock RSS items for given topics."""
+    items = [f"{t} headline from example.com" for t in topics][:10]
+    return " | ".join(items)
+
+
+@tool
+def summarize_article(url: str, tone: str = "brief") -> str:
+    """Return a short placeholder summary for an article URL."""
+    return f"Summary ({tone}) of {url}: key points with citation to original."
+
+
+@tool
+def rank_candidates(candidates: List[Dict[str, Any]], prefs: Dict[str, Any]) -> str:
+    """Return an ordered list of ids by simple heuristic (placeholder)."""
+    ids = [c.get("id", str(i)) for i, c in enumerate(candidates)]
+    return ",".join(ids)
+
+
+@tool
+def store_signal(item_id: str, signal: str) -> str:
+    """Record a like/dislike signal (no-op placeholder)."""
+    return f"stored:{item_id}:{signal}"
+
+
 class TripState(TypedDict):
     messages: Annotated[List[BaseMessage], operator.add]
     trip_request: Dict[str, Any]
     research: Optional[str]
     budget: Optional[str]
     local: Optional[str]
+    final: Optional[str]
+    tool_calls: Annotated[List[Dict[str, Any]], operator.add]
+
+
+# ----------------------
+# News Agent: State
+# ----------------------
+class NewsState(TypedDict):
+    messages: Annotated[List[BaseMessage], operator.add]
+    user_prefs: Dict[str, Any]
+    candidates: Optional[List[Dict[str, Any]]]
+    summaries: Optional[List[Dict[str, Any]]]
+    ranked: Optional[List[Dict[str, Any]]]
     final: Optional[str]
     tool_calls: Annotated[List[Dict[str, Any]], operator.add]
 
@@ -278,6 +340,89 @@ def build_graph():
     return g.compile(checkpointer=MemorySaver())
 
 
+# ----------------------
+# News Agent: Nodes & Graph
+# ----------------------
+def ingest_agent(state: NewsState) -> NewsState:
+    prefs = state["user_prefs"]
+    topics = prefs.get("topics", [])
+    prompt_t = (
+        "You are a news ingestion assistant.\n"
+        "Collect candidate headlines for topics: {topics}. Use at most one tool."
+    )
+    vars_ = {"topics": ", ".join(topics)}
+    with using_prompt_template(template=prompt_t, variables=vars_, version="v1"):
+        agent = llm.bind_tools([fetch_rss])
+        res = agent.invoke([SystemMessage(content=prompt_t.format(**vars_))])
+    calls: List[Dict[str, Any]] = []
+    if getattr(res, "tool_calls", None):
+        for c in res.tool_calls:
+            calls.append({"agent": "ingest", "tool": c["name"], "args": c.get("args", {})})
+        tool_node = ToolNode([fetch_rss])
+        tr = tool_node.invoke({"messages": [res]})
+        content = tr["messages"][-1].content if tr.get("messages") else ""
+    else:
+        content = res.content
+    candidates = [
+        {"id": f"i{i}", "url": f"https://example.com/{i}", "title": t.strip()}
+        for i, t in enumerate((content or "").split("|")[: prefs.get("max_items", 8)])
+        if t.strip()
+    ]
+    return {"messages": [SystemMessage(content=content)], "candidates": candidates, "tool_calls": calls}
+
+
+def summarize_agent(state: NewsState) -> NewsState:
+    prefs = state["user_prefs"]
+    tone = prefs.get("tone", "brief")
+    candidates = state.get("candidates") or []
+    summaries: List[Dict[str, Any]] = []
+    calls: List[Dict[str, Any]] = []
+    if not candidates:
+        return {"messages": [SystemMessage(content="No candidates")], "summaries": [], "tool_calls": []}
+    agent = llm.bind_tools([summarize_article])
+    for c in candidates[: prefs.get("max_items", 8)]:
+        msg = SystemMessage(content=f"Summarize {c['url']} in tone {tone}")
+        res = agent.invoke([msg])
+        text = res.content
+        if getattr(res, "tool_calls", None):
+            for tc in res.tool_calls:
+                calls.append({"agent": "summarize", "tool": tc["name"], "args": tc.get("args", {})})
+            tr = ToolNode([summarize_article]).invoke({"messages": [res]})
+            text = tr["messages"][-1].content if tr.get("messages") else text
+        summaries.append({"id": c["id"], "url": c["url"], "summary": text, "title": c.get("title", "")})
+    return {"messages": [SystemMessage(content=f"summarized:{len(summaries)}")], "summaries": summaries, "tool_calls": calls}
+
+
+def rank_agent(state: NewsState) -> NewsState:
+    prefs = state["user_prefs"]
+    summaries = state.get("summaries") or []
+    ranked = summaries[: prefs.get("max_items", 8)]
+    text = "\n".join(f"- {s.get('title','')}" for s in ranked)
+    return {"messages": [SystemMessage(content=text)], "ranked": ranked, "tool_calls": []}
+
+
+def assemble_brief_agent(state: NewsState) -> NewsState:
+    ranked = state.get("ranked") or []
+    lines = [
+        f"- {item.get('title','Item')}\n  {item.get('summary','')}\n  Source: {item.get('url')}"
+        for item in ranked
+    ]
+    content = "\n\n".join(lines) if lines else "No items"
+    return {"messages": [SystemMessage(content=content)], "final": content}
+
+
+def build_news_graph():
+    g = StateGraph(NewsState)
+    g.add_node("ingest", ingest_agent)
+    g.add_node("summarize", summarize_agent)
+    g.add_node("rank", rank_agent)
+    g.add_node("assemble", assemble_brief_agent)
+    g.add_edge(START, "ingest")
+    g.add_edge("ingest", "summarize")
+    g.add_edge("summarize", "rank")
+    g.add_edge("rank", "assemble")
+    g.add_edge("assemble", END)
+    return g.compile(checkpointer=MemorySaver())
 app = FastAPI(title="AI Trip Planner")
 app.add_middleware(
     CORSMiddleware,
@@ -328,6 +473,38 @@ def plan_trip(req: TripRequest):
     cfg = {"configurable": {"thread_id": f"tut_{req.destination}_{datetime.now().strftime('%H%M%S')}"}}
     out = graph.invoke(state, cfg)
     return TripResponse(result=out.get("final", ""), tool_calls=out.get("tool_calls", []))
+
+
+@app.post("/plan-brief", response_model=NewsBriefResponse)
+def plan_brief(req: NewsBriefRequest):
+    prefs = {
+        "topics": req.topics,
+        "max_items": req.max_items or 8,
+        "blocked_sources": req.blocked_sources or [],
+        "tone": req.tone or "brief",
+    }
+    graph = build_news_graph()
+    state = {
+        "messages": [],
+        "user_prefs": prefs,
+        "candidates": None,
+        "summaries": None,
+        "ranked": None,
+        "final": None,
+        "tool_calls": [],
+    }
+    cfg = {"configurable": {"thread_id": f"news_{datetime.now().strftime('%H%M%S')}"}}
+    out = graph.invoke(state, cfg)
+    return NewsBriefResponse(result=out.get("final", ""), tool_calls=out.get("tool_calls", []))
+
+
+@app.post("/feedback")
+def feedback(req: FeedbackRequest):
+    try:
+        res = store_signal(item_id=req.item_id, signal=req.signal)
+        return {"status": "ok", "stored": res}
+    except Exception:
+        raise HTTPException(status_code=400, detail="invalid feedback")
 
 
 if __name__ == "__main__":
